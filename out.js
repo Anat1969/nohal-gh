@@ -17,7 +17,7 @@ function workHtml(w,H='h1'){const k=KIND[w.kind],f=w.from&&wById(w.from),c=child
  <div class="srcs"><h3>מקורות</h3>${wSrc(w).map(srcLine).join('')}</div></article>`}
 function worksIndex(){const ks=Object.keys(KIND);
  return`<div class="lead"><h1>ארבע דרכים לחשוב על <mark>אותו רווח</mark></h1><p>כל שורה היא שרשרת: כתבה מעלה שאלה, מאמר מכריע בה, מסה מערערת עליו, ויצירה ממציאה מתוכה.</p></div>
- <div class="row noprint"><a class="btn go" href="#/all">הכל במסמך אחד</a><span class="mute small">${WORKS.length} תוצרים, ${Object.values(SRC).filter(s=>s.q).length} מקורות שנבדקו מילולית.</span></div>
+ <div class="row noprint"><a class="btn go" href="./nohal-12-totzarim.pdf" download>הורדת PDF של ${WORKS.length} התוצרים</a><a class="btn" href="#/all">הכל במסמך אחד</a><span class="mute small">${WORKS.length} תוצרים, ${Object.values(SRC).filter(s=>s.q).length} מקורות שנבדקו מילולית.</span></div>
  <div class="lib">${ks.map(k=>`<div class="hd"><h2>${KIND[k].n}</h2><p class="mute small">${KIND[k].verb} · ${KIND[k].mech}</p></div>`).join('')}${byChain().map(w=>`<a href="#/works/${w.id}"><span class="kd">${KIND[w.kind].n}</span><span>${rich(w.title)}</span></a>`).join('')}</div>`}
 function workPage(w){return`<div class="gold"><div>${workHtml(w)}</div><aside class="f noprint"><h2>השרשרת</h2><div class="chain">${chain(w).map(x=>`<a href="#/works/${x.id}" ${x===w?'aria-current="page"':''}><b>${KIND[x.kind].n}</b>${esc(plain(x.title))}</a>`).join('')}</div>
  <div class="row"><button class="go" data-a="word">הורדה כקובץ Word</button><button onclick="print()">הדפסה או PDF</button></div><div class="row"><a class="btn" href="#/works">כל התוצרים</a><a class="btn" href="#/all">הכל במסמך אחד</a></div></aside></div>`}
@@ -37,7 +37,7 @@ function bundleHtml(){const p=P(),has=p.steps.length>0,pp=has&&inc.p,ws=inc.w?by
  ${ws.length?`<section class="pb srcs"><h2>כל המקורות</h2><p>${used.filter(i=>SRC[i].q).length} מתוך ${used.length} מקורות נבדקו מילולית בסקריפט, ב-${CHECKED}. האחרים מסומנים "טעון אימות".</p>${used.map(srcLine).join('')}</section>`:''}</div>`}
 function allPage(){const has=P().steps.length>0,html=bundleHtml(),toc=[...html.matchAll(/<section class="pb[^>]*>.*?<h2>(.*?)<\/h2>/gs)].map(m=>m[1].replace(/<[^>]+>/g,''));
  return`<div class="gold"><div>${html}</div><aside class="f noprint side"><div class="lead"><h1>הכל <mark>במסמך אחד</mark></h1><p>${has?'הנוהל שלך, מפת המסירות ומבחן ההיעדרות, ואחריהם כל התוצרים.':'עוד אין נוהל, ולכן המסמך כולל את התוצרים בלבד.'}</p></div>
- <div class="row"><button class="go" data-a="word">הורדה כקובץ Word לעריכה</button><button onclick="print()">הדפסה או PDF</button></div>
+ <div class="row"><button class="go" data-a="word">הורדה כקובץ Word לעריכה</button><button onclick="print()">הדפסה או PDF</button><a class="btn" href="./nohal-12-totzarim.pdf" download>PDF מוכן של ${WORKS.length} התוצרים</a></div>
  <div class="row"><span class="mute small">מה נכנס:</span><button data-a="inc" data-k="p" aria-pressed="${has&&inc.p}" ${has?'':'disabled'}>הנוהל שלי</button><button data-a="inc" data-k="w" aria-pressed="${inc.w}">${WORKS.length} התוצרים</button></div>
  <div class="chain">${toc.map((t,i)=>`<button data-a="jump" data-i="${i+1}">${t}</button>`).join('')}</div></aside></div>`}
 // קובץ Word: HTML עם סגנון מוטמע. המפה מצוירת ולכן נשארת ב-PDF בלבד

@@ -17,6 +17,7 @@
 | `app.js` | הפירוק לשלבים, המפה, מבחן ההיעדרות, והדפים |
 | `cover.json` | תוכן הכריכה (`<app-cover>` מ-AppOfApp-GH) |
 | `tools/check.mjs` | בדיקת התוצרים, בלי רשת |
+| `tools/make-pdf.cjs` | מפיק את `nohal-12-totzarim.pdf`, הקובץ שכפתור ההורדה מגיש |
 | `tools/verify-sources.mjs` | אימות מילולי של הציטוטים מול המקורות, עם רשת |
 
 ## כללים של האפליקציה הזו
@@ -30,4 +31,5 @@
 ```
 node tools/check.mjs
 node tools/verify-sources.mjs
+node tools/make-pdf.cjs   # אחרי כל שינוי בתוצרים
 ```
